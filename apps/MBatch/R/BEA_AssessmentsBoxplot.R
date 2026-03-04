@@ -245,9 +245,11 @@ calcAndWriteBoxDataFile <- function(theData, theFile, thePngFile, theBoxplotLabe
   # , theBoxplotLabels
   listOfFivenumResults <- listOfFivenumResults[order(theBoxplotLabels)]
   logDebug("calcAndWriteBoxDataFile call boxplot")
+  titleParts <- strsplit(theTitle, " / ", fixed=TRUE)[[1]]
+  yLabel <- if (length(titleParts) >= 5) trimws(titleParts[5]) else ""
   boxplot(listOfFivenumResults, main=theTitle,
           col=getColorsForBoxplot(sort(theBoxplotLabels)),
-          xaxt="n", xlab="")
+          xaxt="n", xlab="", ylab=yLabel)
   logDebug("calcAndWriteBoxDataFile call text")
   text(1:length(listOfFivenumResults), par("usr")[3] - 0.05, labels=sort(theBoxplotLabels), xpd=TRUE, srt=45, adj=1)
   logDebug("calcAndWriteBoxDataFile done")
